@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .main{
+        background-color: rgb(135, 119, 150);
+        border: solid;
+        border-radius: 15px;
+        margin-bottom: 10px;
+        margin-top: 100px;
+        color:black;
+        height: 500px;
+        width: 300px;
+        gap: 40px;
+    }
+    input[type="text"]{
+        padding: 10px;
+        width: 80%;
+    }
+
+    button{
+        background-color: rgb(28, 133, 28);
+        padding: 10px;
+        width: 90%;
+    }
+</style>
+<body>
+<center>
+<div class="main">
+    <form onsubmit="handle(event)">
+        <h2>Registration Form</h2>
+        <label for="name">First Name:</label></br>
+        <input type="text" id="name" placeholder="Enter First Name"></br>
+        <label for="name2">Last Name:</label></br>
+        <input type="text" id="name2" placeholder="Enter Last Name"><br>
+        <label for="email">Email:</label></br>
+        <input type="text" id="email" placeholder="Enter your Email"><br>
+        <label for="pass">Password:</label></br>
+        <input type="text" id="pass" placeholder="Enter your Password"><br>
+        <label for="pass1">Re-type Password:</label></br>
+        <input type="text" id="pass1" placeholder="Enter your Re-type Password"><br>
+        <label for="contact">contact:</label></br>
+        <input type="text" id="contact" placeholder="Enter your Contact"><br>
+        <label for="gen">Gender:</label></br>
+
+        <select>
+    
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="Others">Others</option>
+        </select><br>
+        <button type="sub">Submit</button>
+
+    </form>
+</div>
+</center>
+    <script>
+        function handle(event){
+            event.preventDefault()
+            let name=document.getElementById("name").value;
+            let name2=document.getElementById("name2").value;
+            let email=document.getElementById("email").value;
+            let pass=document.getElementById("pass").value;
+            let pass1=document.getElementById("pass1").value;
+            let contact=document.getElementById("contact").value;
+
+            if(name ==""){
+                alert(" Enter valid fName ")
+            }
+            else if(name2 ==""){
+                alert(" Enter valid LName ")
+            }
+            else if(email =="" || !email.includes("@") || !email.includes(".")){
+                alert(" Enter valid Mail ")
+            }
+            else if(pass =="" || !pass.includes("*") || !pass.includes("#")){
+                alert("Enter valid password")
+            }
+            else if(pass1 =="" || pass1 !== pass){
+                alert("Re-password valid")
+            }
+            else if(contact =="" || contact.length !==10){
+                alert("Enter valid number")
+            }
+            else{
+                alert("Form submitted")
+            }
+
+        }
+    </script>
+</body>
+</html>
